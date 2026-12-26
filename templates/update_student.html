@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Update Student</h1>
+
+{% if student %}
+
+<form method="POST" class="student-form">
+
+    <label>First Name</label>
+    <input type="text" name="first_name" value="{{ student[1] }}" required>
+
+    <label>Last Name</label>
+    <input type="text" name="last_name" value="{{ student[2] }}" required>
+
+    <label>Gender</label>
+    <select name="gender" required>
+        <option value="Male" {% if student[3] == 'Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if student[3] == 'Female' %}selected{% endif %}>Female</option>
+    </select>
+
+    <label>Date of Birth</label>
+    <input type="date" name="dob" value="{{ student[4] }}" required>
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ student[5] }}" required>
+
+    <label>Phone</label>
+    <input type="text" name="phone" value="{{ student[6] }}" required>
+
+    <label>Address</label>
+    <textarea name="address" required>{{ student[7] }}</textarea>
+
+    <label>Department ID</label>
+    <input type="number" name="dept_id" value="{{ student[8] }}" required>
+
+    <label>Admission Date</label>
+    <input type="date" name="admission_date" value="{{ student[9] }}" required>
+
+    <button type="submit">Update Student</button>
+
+</form>
+
+{% else %}
+<p>Student not found.</p>
+{% endif %}
+
+{% endblock %}

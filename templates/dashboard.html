@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="welcome">
+    <h1>Welcome to Student Management System</h1>
+    <p>Manage your students, records and academic information in one place.</p>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <div class="stat-icon">🎓</div>
+        <div>
+            <p>Total Students</p>
+            <h2>{{ total_students }}</h2>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div>
+            <p>Student Records</p>
+            <h2>{{ total_students }}</h2>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🏫</div>
+        <div>
+            <p>Management System</p>
+            <h2>Active</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <h2>Quick Actions</h2>
+    <p>Choose an action to manage student records.</p>
+</div>
+
+<div class="action-container">
+
+    <a href="{{ url_for('add_student') }}" class="action-card">
+        <span>➕</span>
+        <h3>Add New Student</h3>
+        <p>Register a new student in the database.</p>
+    </a>
+
+    <a href="{{ url_for('view_students') }}" class="action-card">
+        <span>👥</span>
+        <h3>View Students</h3>
+        <p>View and manage all student records.</p>
+    </a>
+
+</div>
+
+<div class="recent-section">
+
+    <div class="recent-heading">
+        <div>
+            <h2>Recent Students</h2>
+            <p>Latest registered student records</p>
+        </div>
+
+        <a href="{{ url_for('view_students') }}">View All Students →</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Department ID</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in recent_students %}
+                <tr>
+                    <td>{{ student[0] }}</td>
+                    <td>{{ student[1] }} {{ student[2] }}</td>
+                    <td>{{ student[3] }}</td>
+                    <td>{{ student[4] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No students registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
